@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es-EC">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bonsai Sushi Milagro | Pide sushi a domicilio o reserva tu mesa</title>
+  <meta name="description" content="Rolls, combos y barcos de sushi en Milagro, Ecuador. Pide por WhatsApp, retira en el local o reserva tu mesa. Todos los días de 12:00 a 22:00.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bonsai Sushi Milagro">
+  <meta property="og:description" content="Pide sushi a domicilio, retira en el local o reserva tu mesa en Milagro, Ecuador.">
+  <meta property="og:image" content="https://elohim-desing-ec.github.io/bonsai-sushi-milagro/img/aguacate.jpg">
+  <meta property="og:url" content="https://elohim-desing-ec.github.io/bonsai-sushi-milagro/">
+  <link rel="icon" href="img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&text=盆栽寿司&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Restaurant","name":"Bonsai Sushi Milagro","servesCuisine":"Japonesa","telephone":"+593984352808","address":{"@type":"PostalAddress","streetAddress":"Calle Córdova, entre Av. Quito y Machala","addressLocality":"Milagro","addressRegion":"Guayas","addressCountry":"EC"},"geo":{"@type":"GeoCoordinates","latitude":-2.1348924,"longitude":-79.5933835},"openingHours":"Mo-Su 12:00-22:00","sameAs":["https://www.instagram.com/bonsai_sushi_milagro"]}
+  </script>
+</head>
+<body>
+  <a class="saltar" href="#menu">Ir al menú</a>
+
+  <header class="cabecera" id="cabecera">
+    <a class="marca" href="#inicio">
+      <img src="img/logo.jpg" alt="" width="48" height="48">
+      <span>Bonsai Sushi <b>Milagro</b></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#menu">Menú</a>
+      <a href="#reservas">Reservas</a>
+      <a href="#resenas">Reseñas</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+    <button class="btn-pedido" type="button" data-abrir-pedido>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Zm4 0V6a3 3 0 0 1 6 0v2"/></svg>
+      <span>Tu pedido</span>
+      <b class="contador" data-contador hidden>0</b>
+    </button>
+  </header>
+
+  <main>
+    <!-- ESCENA 3D: portada + despiece del roll -->
+    <div class="escena" id="inicio">
+      <div class="escena__capa"><div class="escena__lienzo"><canvas id="canvas3d" aria-hidden="true"></canvas></div></div>
+
+      <section class="portada">
+        <span class="portada__kanji" aria-hidden="true">盆栽</span>
+        <div class="portada__texto">
+          <h1>Sushi premium en Milagro</h1>
+          <p>Rolls fríos y tempurizados, combos y barcos para compartir. Pide a domicilio, retira en el local o reserva tu mesa.</p>
+          <div class="acciones">
+            <a class="btn btn--rojo" href="#menu">Hacer mi pedido</a>
+            <a class="btn btn--linea" href="#reservas">Reservar mesa</a>
+          </div>
+          <div class="portada__datos">
+            <a href="#resenas" class="nota-google"><span class="estrellas" style="--n:4.6" aria-hidden="true"></span> 4,6 en Google, 81 reseñas</a>
+            <span class="estado" data-estado></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="despiece" id="despiece" aria-label="Ingredientes del Roraima Roll">
+        <div class="despiece__fijo">
+          <div class="despiece__texto">
+            <h2>Así se arma el Roraima Roll</h2>
+            <p>Relleno de surimi, queso crema y aguacate. Encima, más aguacate y masago.</p>
+            <button class="btn btn--negro" type="button" data-agregar="roraima">Agregar al pedido</button>
+          </div>
+          <ul class="etiquetas" id="etiquetas">
+            <li data-parte="arroz">Arroz</li>
+            <li data-parte="nori">Nori</li>
+            <li data-parte="surimi">Surimi</li>
+            <li data-parte="queso">Queso crema</li>
+            <li data-parte="aguacate">Aguacate</li>
+            <li data-parte="masago">Masago</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- MENÚ -->
+    <section class="menu" id="menu">
+      <div class="ancho">
+        <div class="menu__cabeza">
+          <h2>Elige tus rolls</h2>
+          <label class="buscar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+            <input type="search" id="buscar" placeholder="Buscar un roll o combo" aria-label="Buscar en el menú">
+          </label>
+        </div>
+        <div class="categorias" id="categorias" role="group" aria-label="Categorías"></div>
+        <div class="platos" id="platos" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- COMBO DESTACADO -->
+    <section class="combo">
+      <div class="combo__foto"><img src="img/bandeja.jpg" alt="Bandeja redonda con varios rolls de sushi decorada con flores" loading="lazy" width="1400" height="1400"></div>
+      <div class="combo__texto">
+        <h2>60 bocados para toda la mesa</h2>
+        <p>El Combo 3 alcanza para reuniones, cumpleaños y antojos grandes. ¿Son menos? El Combo 2 trae 40.</p>
+        <div class="acciones">
+          <button class="btn btn--rojo" type="button" data-agregar="combo3">Agregar Combo 3, $40,00</button>
+          <button class="btn btn--linea" type="button" data-agregar="combo2">Agregar Combo 2, $26,99</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section class="galeria" aria-label="Fotos de nuestros platos">
+      <div class="galeria__tira">
+        <img src="img/salmon.jpg" alt="Roll cubierto de salmón con flor amarilla" loading="lazy">
+        <img src="img/uramaki.jpg" alt="Roll con ajonjolí negro y topping cremoso" loading="lazy">
+        <img src="img/ramen.jpg" alt="Tazón de ramen con huevo, maíz y camarón" loading="lazy">
+        <img src="img/corona.jpg" alt="Corona de rolls crocantes con zanahoria y flor" loading="lazy">
+        <img src="img/barco.jpg" alt="Barco de madera con rolls de sushi" loading="lazy">
+        <img src="img/bolas.jpg" alt="Bocados tempurizados en plato azul" loading="lazy">
+      </div>
+      <a class="galeria__ig" href="https://www.instagram.com/bonsai_sushi_milagro" target="_blank" rel="noopener">Ver más en Instagram, @bonsai_sushi_milagro</a>
+    </section>
+
+    <!-- RESERVAS -->
+    <section class="reservas" id="reservas">
+      <div class="ancho reservas__rejilla">
+        <div>
+          <span class="reservas__kanji" aria-hidden="true">寿司</span>
+          <h2>Reserva tu mesa</h2>
+          <p>Llena los datos y se abre WhatsApp con tu solicitud lista para enviar. El local te confirma por ahí mismo.</p>
+        </div>
+        <form class="formulario" id="form-reserva">
+          <label>Nombre<input name="nombre" required autocomplete="name"></label>
+          <label>Personas
+            <select name="personas" required>
+              <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>Más de 8</option>
+            </select>
+          </label>
+          <label>Fecha<input type="date" name="fecha" required></label>
+          <label>Hora<input type="time" name="hora" required min="12:00" max="21:30" value="19:00"></label>
+          <label class="todo">Comentario (opcional)<input name="nota" placeholder="Cumpleaños, silla para niños, alergias"></label>
+          <button class="btn btn--negro todo" type="submit">Pedir reserva por WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- RESEÑAS -->
+    <section class="resenas" id="resenas">
+      <div class="ancho">
+        <div class="resenas__arriba">
+          <div class="resenas__nota">
+            <strong>4,6</strong>
+            <div><span class="estrellas" style="--n:4.6" role="img" aria-label="4,6 de 5 estrellas"></span><p>81 reseñas en Google</p></div>
+          </div>
+          <dl class="barras">
+            <div><dt>5</dt><dd style="--v:58">58</dd></div>
+            <div><dt>4</dt><dd style="--v:18">18</dd></div>
+            <div><dt>3</dt><dd style="--v:4">4</dd></div>
+            <div><dt>2</dt><dd style="--v:0">0</dd></div>
+            <div><dt>1</dt><dd style="--v:1">1</dd></div>
+          </dl>
+          <div class="resenas__cta">
+            <h2>¿Ya nos visitaste?</h2>
+            <p>Tu reseña se publica directamente en Google.</p>
+            <a class="btn btn--rojo" target="_blank" rel="noopener" href="https://search.google.com/local/writereview?placeid=ChIJ03Ap7IdHLZARdVsIj0iIJD4">Escribir reseña en Google</a>
+          </div>
+        </div>
+        <div class="citas">
+          <blockquote><p>La comida deliciosa, en todos los sentidos el servicio muy bueno y acogedor.</p><cite>Ruben Vallejo</cite></blockquote>
+          <blockquote><p>Muy rico este sitio, me encantó. Buena música y el servicio excelente.</p><cite>Fernando Erazo</cite></blockquote>
+          <blockquote><p>Excelente la comida y el servicio.</p><cite>Madelaine Carangui</cite></blockquote>
+        </div>
+        <a class="enlace" target="_blank" rel="noopener" href="https://www.google.com/maps/place/?q=place_id:ChIJ03Ap7IdHLZARdVsIj0iIJD4">Leer todas las reseñas en Google Maps</a>
+      </div>
+    </section>
+
+    <!-- UBICACIÓN -->
+    <section class="ubicacion" id="ubicacion">
+      <img class="ubicacion__foto" src="img/fachada.jpg" alt="Fachada de Bonsai Sushi Milagro con letrero verde y rojo" loading="lazy">
+      <div class="ubicacion__datos">
+        <h2>Ven al local</h2>
+        <address>Calle Córdova, entre Av. Quito y Machala<br>Milagro, Ecuador</address>
+        <p><b>Todos los días</b><br>12:00 a 22:00<br><span class="estado" data-estado></span></p>
+        <p><b>Pedidos y reservas</b><br><a href="tel:+593984352808">098 435 2808</a></p>
+        <div class="acciones">
+          <a class="btn btn--rojo" target="_blank" rel="noopener" href="https://maps.app.goo.gl/5qmwcmkd7GhPczM79">Cómo llegar</a>
+          <a class="btn btn--linea" target="_blank" rel="noopener" href="https://wa.me/593984352808">Escribir por WhatsApp</a>
+        </div>
+      </div>
+      <iframe class="ubicacion__mapa" title="Mapa de Bonsai Sushi Milagro" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=-79.5963835%2C-2.1373924%2C-79.5903835%2C-2.1323924&amp;layer=mapnik&amp;marker=-2.1348924%2C-79.5933835"></iframe>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Bonsai Sushi Milagro</p>
+    <a href="https://www.instagram.com/bonsai_sushi_milagro" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://wa.me/593984352808" target="_blank" rel="noopener">WhatsApp</a>
+  </footer>
+
+  <!-- BARRA INFERIOR (móvil) -->
+  <nav class="barra" aria-label="Accesos rápidos">
+    <a href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7v9h-5v-6H9v6H4z"/></svg>Inicio</a>
+    <a href="#menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-8-1.500v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500v-13c-3-.5-6 0-8 1.500Zm0 0v13"/></svg>Menú</a>
+    <button type="button" data-abrir-pedido><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Zm4 0V6a3 3 0 0 1 6 0v2"/></svg><b class="contador" data-contador hidden>0</b></i>Pedido</button>
+    <a href="#reservas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Reservas</a>
+    <a href="#resenas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 2.500 5.200 5.500.800-4 4 1 5.700-5-2.700-5 2.700 1-5.700-4-4 5.500-.8z"/></svg>Reseñas</a>
+  </nav>
+
+  <!-- PANEL DE PEDIDO -->
+  <dialog class="panel" id="panel" aria-labelledby="panel-titulo">
+    <div class="panel__cabeza">
+      <button type="button" class="icono" id="panel-atras" aria-label="Volver al paso anterior" hidden><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+      <h2 id="panel-titulo">Tu pedido</h2>
+      <button type="button" class="icono" id="panel-cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <ol class="pasos" id="pasos"><li>Pedido</li><li>Entrega</li><li>Confirmar</li></ol>
+    <div class="panel__cuerpo" id="panel-cuerpo"></div>
+    <div class="panel__pie" id="panel-pie"></div>
+  </dialog>
+
+  <div class="aviso" id="aviso" role="status"></div>
+
+  <script src="js/menu.js"></script>
+  <script src="js/pedido.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/vendor/three.min.js" defer></script>
+  <script src="js/escena3d.js" defer></script>
+</body>
+</html>
